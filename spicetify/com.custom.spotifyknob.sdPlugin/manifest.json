@@ -1,0 +1,123 @@
+{
+  "Name": "Spotify Controls",
+  "Version": "2.0.0",
+  "Author": "Crz4k",
+  "Description": "Spotify volume knob and playback keys",
+  "Category": "Spotify Controls",
+  "CategoryIcon": "images/icon.png",
+  "Icon": "images/icon.png",
+  "CodePath": "plugin/index.js",
+  "Nodejs": {
+    "Version": "20"
+  },
+  "SDKVersion": 1,
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  },
+  "Actions": [
+    {
+      "UUID": "com.custom.spotifyknob.volume",
+      "Name": "Spotify Volume",
+      "Tooltip": "Turn: Spotify volume. Press: mute.",
+      "Icon": "images/icon.png",
+      "Controllers": [
+        "Knob"
+      ],
+      "States": [
+        {
+          "Image": "images/icon.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.spotifyknob.playpause",
+      "Name": "Play / Pause",
+      "Tooltip": "Play / Pause (needs Spicetify)",
+      "Icon": "images/playpause.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/playpause.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.spotifyknob.next",
+      "Name": "Next Track",
+      "Tooltip": "Next Track (needs Spicetify)",
+      "Icon": "images/next.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/next.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.spotifyknob.previous",
+      "Name": "Previous Track",
+      "Tooltip": "Previous Track (needs Spicetify)",
+      "Icon": "images/previous.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/previous.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.spotifyknob.shuffle",
+      "Name": "Shuffle",
+      "Tooltip": "Shuffle (needs Spicetify)",
+      "Icon": "images/shuffle.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/shuffle.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.spotifyknob.repeat",
+      "Name": "Repeat",
+      "Tooltip": "Repeat (needs Spicetify)",
+      "Icon": "images/repeat.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/repeat.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.spotifyknob.like",
+      "Name": "Like Song",
+      "Tooltip": "Like Song (needs Spicetify)",
+      "Icon": "images/like.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/like.png"
+        }
+      ]
+    }
+  ]
+}
