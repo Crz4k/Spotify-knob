@@ -1,0 +1,22 @@
+{
+  "Name": "Spotify Knob",
+  "Version": "1.2.0",
+  "Author": "Custom",
+  "Description": "Controls only Spotify's volume with a knob",
+  "Category": "Spotify Knob",
+  "CategoryIcon": "images/icon.png",
+  "Icon": "images/icon.png",
+  "CodePath": "plugin/index.js",
+  "Nodejs": { "Version": "20" },
+  "SDKVersion": 1,
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Software": { "MinimumVersion": "2.9" },
+  "Actions": [{
+    "UUID": "com.custom.spotifyknob.volume",
+    "Name": "Spotify Volume",
+    "Tooltip": "Turn: Spotify volume. Press: mute.",
+    "Icon": "images/icon.png",
+    "Controllers": ["Knob"],
+    "States": [{ "Image": "images/icon.png" }]
+  }]
+}
