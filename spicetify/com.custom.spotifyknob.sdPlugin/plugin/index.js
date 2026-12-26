@@ -38,12 +38,27 @@ function start() {
 
 // The Spicetify extension connects here. Only the Spotify app's own page is accepted.
 let spotify = null;
+const nowKeys = new Set(); // Now Playing keys currently on screen
+let cover = null;
+function paint(context) {
+  if (cover) ws.send(JSON.stringify({ event: 'setImage', context, payload: { image: cover, target: 0 } }));
+}
 const server = new WebSocket.Server({ host: '127.0.0.1', port: 8974,
   verifyClient: ({ origin }) => origin === 'https://xpui.app.spotify.com' });
 server.on('error', e => log('server error: ' + e.message));
 server.on('connection', client => {
   spotify = client;
   log('Spicetify connected');
+  client.on('message', data => {
+    try {
+      const { image, info } = JSON.parse(data);
+      if (info) log('extension: ' + info);
+      if (typeof image !== 'string' || !image.startsWith('data:image/')) return;
+      cover = image;
+      log('cover received, ' + image.length + ' characters, Now Playing keys: ' + nowKeys.size);
+      nowKeys.forEach(paint);
+    } catch (e) { log('bad message: ' + e.message); }
+  });
   client.on('close', () => { if (spotify === client) spotify = null; });
 });
 function tell(command, value) {
@@ -59,7 +74,11 @@ ws.on('open', () => {
 });
 ws.on('message', data => {
   const msg = JSON.parse(data);
-  log('received ' + msg.event + ' ' + JSON.stringify(msg.payload || {}));
+  if ((msg.action || '').endsWith('.nowplaying')) {
+    if (msg.event === 'willAppear') { nowKeys.add(msg.context); paint(msg.context); }
+    if (msg.event === 'willDisappear') nowKeys.delete(msg.context);
+  }
+  log('received ' + msg.event + ' ' + (msg.action || '') + ' ' + JSON.stringify(msg.payload || {}));
   // one step per message, whatever size of tick the knob reports
   if (msg.event === 'dialRotate' && msg.payload.ticks) {
     const delta = Math.sign(msg.payload.ticks) * STEP;

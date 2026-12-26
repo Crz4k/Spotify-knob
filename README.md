@@ -7,7 +7,7 @@ There are two versions. **Install only one**, as both use the same plugin folder
 | Version | Folder | What you get |
 | --- | --- | --- |
 | Without Spicetify | `volume-only` | Knob changes Spotify's level in the Windows volume mixer. The slider inside Spotify does not move. |
-| With Spicetify | `spicetify` | Knob moves Spotify's own volume slider, plus play/pause, next, previous, shuffle, repeat and like keys. |
+| With Spicetify | `spicetify` | Knob moves Spotify's own volume slider, plus play/pause, next, previous, shuffle, repeat and like keys, and a Now Playing key with album cover, title and artist. |
 
 First download this repository: click **Code → Download ZIP**, then unzip it.
 
@@ -30,3 +30,6 @@ You need [Spicetify](https://spicetify.app/) installed first.
 5. Run `spicetify config extensions spotifyKnob.js`, then `spicetify apply`.
 6. Set Spotify to 100% in the Windows volume mixer.
 7. Start Stream Dock and drag the Spotify actions onto your knob and keys.
+8. **Now Playing:** drag it onto a screen key and play a song. Press it to play or pause.
+
+When updating, replace both the plugin folder and `spotifyKnob.js`, then run `spicetify apply`.

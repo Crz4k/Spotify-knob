@@ -1,6 +1,6 @@
 {
   "Name": "Spotify Controls",
-  "Version": "2.0.0",
+  "Version": "2.1.0",
   "Author": "Crz4k",
   "Description": "Spotify volume knob and playback keys",
   "Category": "Spotify Controls",
@@ -116,6 +116,21 @@
       "States": [
         {
           "Image": "images/like.png"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.spotifyknob.nowplaying",
+      "Name": "Now Playing",
+      "Tooltip": "Cover and title. Press: play/pause (needs Spicetify)",
+      "Icon": "images/playpause.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/playpause.png",
+          "ShowTitle": false
         }
       ]
     }
