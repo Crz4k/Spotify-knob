@@ -1,5 +1,5 @@
 # Spotify Knob
-
+[Official Stream Dock Software](https://ajazz.key123.vip/win)
 A Stream Dock plugin (made for the Ajazz AKP03E) that controls Spotify. Windows only. Spotify Premium is not needed.
 
 There are two versions. **Install only one**, as both use the same plugin folder name.
